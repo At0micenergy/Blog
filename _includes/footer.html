@@ -1,39 +1,39 @@
 <footer class="site-footer">
-  <div class="foot-grid">
-    <div>
-      <p class="foot-word">Stay <span class="it">paranoid.</span></p>
-      <p class="foot-tag">Security research notes, HTB writeups, and building AI agents securely - written in public, by hand.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro">
+        <p class="foot-word">Stay paranoid</p>
+        <p class="foot-tag">Security research notes, Hack The Box writeups, and building AI agents securely</p>
+      </div>
+      <div>
+        <h2>Read</h2>
+        <ul>
+          <li><a href="{{ '/posts/' | relative_url }}">All posts</a></li>
+          <li><a href="{{ '/#series' | relative_url }}">AI agent security series</a></li>
+          <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          {% if site.twitter %}<li><a href="{{ site.twitter }}">Twitter / X</a></li>{% endif %}
+          <li><a href="https://github.com/At0micenergy">GitHub</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4>Read</h4>
-      <ul>
-        <li><a href="{{ '/posts/' | relative_url }}">All posts</a></li>
-        <li><a href="{{ '/#series' | relative_url }}">AI agent security series</a></li>
-        <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
-        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
-      </ul>
+    <div class="foot-term">
+      <p class="ft-static"><span class="ft-prompt">visitor@saiprasad:~$</span> stay paranoid</p>
+      <div class="ft-live" data-ft hidden>
+        <div class="ft-out" data-ft-out aria-live="polite"></div>
+        <form class="ft-line" data-ft-form action="#">
+          <label class="ft-prompt" for="ft-input" aria-hidden="true">visitor@saiprasad:~$</label>
+          <input id="ft-input" class="ft-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" enterkeyhint="go" aria-label="Footer terminal" aria-describedby="ft-hint">
+        </form>
+        <p class="ft-hint" id="ft-hint">Type <kbd>help</kbd> for commands</p>
+      </div>
     </div>
-    <div>
-      <h4>Elsewhere</h4>
-      <ul>
-        {% if site.twitter %}<li><a href="{{ site.twitter }}">Twitter / X</a></li>{% endif %}
-        <li><a href="https://github.com/At0micenergy">GitHub</a></li>
-        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="foot-term">
-    <p class="ft-static"><span class="ft-user">visitor</span><span class="ft-host">@saiprasad:~$</span> <span class="ft-cmd">stay paranoid</span></p>
-    <div class="ft-live" data-ft hidden>
-      <div class="ft-out" data-ft-out aria-live="polite"></div>
-      <form class="ft-line" data-ft-form action="#">
-        <label class="ft-prompt" for="ft-input"><span class="ft-user">visitor</span><span class="ft-host">@saiprasad:~$</span></label>
-        <input id="ft-input" class="ft-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" aria-label="Footer terminal. Type help for commands.">
-      </form>
-      <p class="ft-hint">psst — this terminal works. try <span class="ft-k">help</span></p>
-    </div>
-  </div>
-  <div class="colophon">
-    <span>© {{ site.time | date: "%Y" }} At0micenergy</span>
+    <div class="colophon">© {{ site.time | date: "%Y" }} At0micenergy</div>
   </div>
 </footer>

@@ -4,29 +4,26 @@ title: About
 permalink: /about/
 ---
 <header class="page-hero">
-  <p class="eyebrow">// the human</p>
-  <h1 data-split>I'm <span class="it">Saiprasad</span>.</h1>
-  <p class="standfirst">Security practitioner by day, AI-agent tinkerer by night. I break things in the lab so I can write down exactly how - then publish the notes.</p>
+  <h1>About Saiprasad</h1>
+  <p class="standfirst">Security practitioner by day, AI-agent tinkerer by night. I test AI agents in the lab and publish what I learn.</p>
 </header>
 
 <div class="about-grid">
   <div class="about-id">
-    <div class="id-card" data-curtain>
+    <div class="id-card">
       <p class="id-prompt"><span>$</span> whoami</p>
       <p class="id-name">At0mic&shy;energy</p>
       <dl class="id-meta">
-        <div><dt>human</dt><dd>Saiprasad</dd></div>
-        <div><dt>day job</dt><dd>security operations</dd></div>
-        <div><dt>after hours</dt><dd>breaking AI agents</dd></div>
-        <div><dt>method</dt><dd>break it, write it down</dd></div>
+        <div><dt>Name</dt><dd>Saiprasad</dd></div>
+        <div><dt>Day job</dt><dd>Security operations</dd></div>
+        <div><dt>After hours</dt><dd>Testing AI agents</dd></div>
+        <div><dt>Method</dt><dd>Break it, write it down</dd></div>
       </dl>
-      <p class="id-mark" aria-hidden="true">&gt;_</p>
     </div>
-    <p class="photo-cap">fig. 01 - the operator, typeset</p>
   </div>
 
   <div class="about-copy">
-    <p>I work across <span class="it">security operations</span>, cloud security, and incident response. My day job runs on SIEM, threat intel platforms, DLP, and EDR - my nights run on Hack The Box and, lately, AI agents I'm deliberately trying to break.</p>
+    <p>I work across security operations, cloud security, and incident response. My day job runs on SIEM, threat intel platforms, DLP, and EDR. My nights run on Hack The Box and, lately, AI agents I'm deliberately trying to break.</p>
 
     <p>I've spent my career doing proactive threat hunting, building detections mapped to MITRE ATT&amp;CK, hardening cloud architectures, and automating the boring parts away with SOAR. The throughline: I don't trust a control I haven't tested, and I don't keep a technique to myself once it works.</p>
 
@@ -66,9 +63,9 @@ permalink: /about/
     </div>
 
     <div class="contact-row">
-      {% if site.twitter %}<a class="btn" href="{{ site.twitter }}">Twitter / X →</a>{% endif %}
-      <a class="btn" href="https://github.com/At0micenergy">GitHub →</a>
-      <a class="btn" href="{{ '/feed.xml' | relative_url }}">RSS →</a>
+      {% if site.twitter %}<a class="btn" href="{{ site.twitter }}">Twitter / X</a>{% endif %}
+      <a class="btn" href="https://github.com/At0micenergy">GitHub</a>
+      <a class="btn" href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </div>
   </div>
 </div>

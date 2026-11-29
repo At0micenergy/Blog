@@ -1,58 +1,79 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <p class="hero-eyebrow">Field notes · red team · AI security</p>
-  <h1 class="hero-title" data-scramble>Let's break the <em class="it">agents</em> before <span class="u-scribble">advisories<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 30 3, 60 12, 118 6" vector-effect="non-scaling-stroke" /></svg></span> do.</h1>
-  <div class="hero-foot">
-    <p class="lede">I'm Saiprasad - I work in security, and I'm learning AI agent security in public. These are my lab notes: HTB writeups, red-team tooling, and a seven-part field manual on breaking and defending AI agents.</p>
-    <div class="hero-meta">
-      <span><b>{{ site.posts | size }}</b> notes</span>
-      {% assign series_done = site.data.series | where: "status", "published" | size %}
-      <span><b>{{ series_done }}</b>/7 published</span>
-      <span><b data-series-read-count>0</b>/7 read</span>
-      <span>est. <b>2021</b></span>
+{% assign manual = site.data.series %}
+{% assign series_done = manual | where: "status", "published" | size %}
+{% assign first_note = manual | first %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="hero-byline">Saiprasad’s lab notebook</p>
+    <h1 class="hero-title">Field notes on security and AI agents</h1>
+    <p class="lede">Hack The Box writeups, red-team tooling, and a field manual on building and securing AI agents.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#latest">Latest posts <span aria-hidden="true">↓</span></a>
+      <a class="hero-secondary" href="#series">AI agent security series <span aria-hidden="true">↓</span></a>
     </div>
+    <ul class="hero-meta" aria-label="Notebook at a glance">
+      <li>{{ site.posts | size }} posts</li>
+      <li>Writing since 2021</li>
+    </ul>
   </div>
-  <div class="hero-scroll" aria-hidden="true">scroll</div>
+
+  {% assign loop = site.data.diagrams["agent-loop"] %}
+  <figure class="loop-figure">
+    <div class="loop-header">
+      <span>From the field manual</span>
+      <span>Part {{ first_note.part }} / {{ manual | size }}</span>
+    </div>
+    <p class="loop-title">{{ loop.title }}</p>
+    <div class="loop-board">
+      <ol class="loop-nodes">
+        <li class="loop-node loop-goal"><span>Input</span><strong>Goal</strong></li>
+        <li class="loop-node loop-model"><span>Model</span><strong>Choose an action</strong></li>
+        <li class="loop-node loop-action"><span>Application</span><strong>Run the action</strong></li>
+        <li class="loop-node loop-result"><span>Output</span><strong>Return the result</strong></li>
+      </ol>
+      <div class="loop-connectors">
+        <span class="loop-east" aria-hidden="true">→</span><span class="loop-south" aria-hidden="true">↓</span>
+        <span class="loop-west" aria-hidden="true">←</span><span class="loop-north" aria-hidden="true">↑</span>
+        <span class="loop-repeat">Repeat with the result</span>
+      </div>
+    </div>
+    <figcaption class="loop-caption">
+      <a href="{{ first_note.url | relative_url }}">{{ first_note.title }} <span aria-hidden="true">↗</span></a>
+    </figcaption>
+  </figure>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    {% for t in site.tags limit:14 %}<span><i>//</i>{{ t[0] }}</span>{% endfor %}
-    {% for t in site.tags limit:14 %}<span><i>//</i>{{ t[0] }}</span>{% endfor %}
+<section class="section latest" id="latest" aria-labelledby="latest-title">
+  <div class="wrap">
+    <header class="latest-heading">
+      <h2 class="section-head" id="latest-title">Latest posts</h2>
+      <a class="u-link" href="{{ '/posts/' | relative_url }}">All {{ site.posts | size }} posts <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="post-list">
+      {% for post in site.posts limit:6 %}{% include post-card.html %}{% endfor %}
+    </div>
   </div>
-</div>
-
-<section class="section wrap" id="latest">
-  <div class="bento">
-    {% for post in site.posts limit:6 %}{% include post-card.html %}{% endfor %}
-  </div>
-  <p style="margin-top: 52px;"><a class="btn" href="{{ '/posts/' | relative_url }}">Browse all {{ site.posts | size }} posts →</a></p>
 </section>
 
 {% include series-tracker.html %}
 
-<section class="section wrap">
+<section class="section wrap" aria-labelledby="about-teaser-title">
   <div class="about-teaser">
-    <div class="teaser-id" data-curtain>
-      <div class="id-card">
-        <p class="id-prompt"><span>$</span> whoami</p>
-        <p class="id-name">Saiprasad</p>
-        <dl class="id-meta">
-          <div><dt>handle</dt><dd>@At0micenergy</dd></div>
-          <div><dt>day job</dt><dd>security operations</dd></div>
-          <div><dt>after hours</dt><dd>breaking AI agents</dd></div>
-          <div><dt>method</dt><dd>break it, write it down</dd></div>
-        </dl>
-        <p class="id-mark" aria-hidden="true">&gt;_</p>
-      </div>
+    <div class="teaser-id id-card">
+      <p class="id-prompt"><span>$</span> whoami</p>
+      <p class="id-name">Saiprasad</p>
+      <dl class="id-meta">
+        <div><dt>Handle</dt><dd>@At0micenergy</dd></div>
+        <div><dt>Day job</dt><dd>Security operations</dd></div>
+        <div><dt>After hours</dt><dd>AI agent security</dd></div>
+      </dl>
     </div>
     <div class="teaser-copy">
-      <p class="eyebrow">// Who writes this</p>
-      <p class="big">I learn by <span class="it">breaking things</span> - then writing down exactly how, so you don't have to guess.</p>
-      <p>Security practitioner by day, AI-agent tinkerer by night. This site is my public lab notebook: every writeup is something I actually ran, every series part is something I'm actively learning.</p>
-      <p style="margin-top: 2em;"><a class="btn" href="{{ '/about/' | relative_url }}">More about me →</a></p>
+      <h2 class="section-head" id="about-teaser-title">About Saiprasad</h2>
+      <p>I learn by breaking things, then writing down what I tried and what I found. I work in security operations and use this blog to document my own lab work and what I’m learning about AI agents.</p>
+      <a class="u-link" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>

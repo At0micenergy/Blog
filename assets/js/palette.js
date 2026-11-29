@@ -91,7 +91,7 @@
 
     function render(scored, query) {
       results.innerHTML = '';
-      if (!scored.length) { hint('no matches for "' + query + '"'); return; }
+      if (!scored.length) { hint('No matches for “' + query + '”'); return; }
       current = scored.slice(0, MAX_RESULTS);
       current.forEach(function (item, i) {
         var post = item.post;
@@ -127,11 +127,11 @@
       backdrop.hidden = false;
       document.body.style.overflow = 'hidden';
       input.value = '';
-      hint('loading index_');
+      hint('Loading posts…');
       loadIndex().then(function () {
-        hint('type to search across ' + index.length + ' posts_');
+        search();
       }).catch(function () {
-        hint('index failed to load - try /search/ instead');
+        hint('Search is unavailable. Browse all posts on the search page.');
       });
       input.focus();
     }
@@ -169,14 +169,13 @@
       }
     });
 
-    input.addEventListener('input', function () {
-      var q = input.value.trim();
-      if (!index || !q) {
-        if (index) hint('type to search across ' + index.length + ' posts_');
-        return;
-      }
-      render(rank(index, q), q);
-    });
+    function search() {
+      if (!index || backdrop.hidden) return;
+      var query = input.value.trim();
+      if (query) render(rank(index, query), query);
+      else hint('Search ' + index.length + ' posts by title, tag, or keyword');
+    }
+    input.addEventListener('input', search);
   }
 
   function initSearchPage() {

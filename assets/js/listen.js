@@ -35,7 +35,6 @@
   var curUnit = -2;       // map index currently shown
   var rates = [1, 1.25, 1.5, 2];
   var rateIdx = 0;
-  var idleTimer = null;
 
   // Follow-scroll: while the narration plays, keep the highlighted unit in
   // a comfortable band of the viewport with smooth scrolls. Any manual
@@ -80,7 +79,6 @@
     follow = false;  // scrollbar drag or any other non-programmatic scroll
   }, { passive: true });
 
-  sectionEl.style.cursor = 'pointer';
   sectionEl.title = 'Jump to what is playing';
   sectionEl.addEventListener('click', function () {
     follow = true;
@@ -125,7 +123,7 @@
           progScrollUntil = Date.now() + 2500;
           units[c.el].scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'start' });
         }
-        drawer.hidden = true;
+        setDrawer(false);
         update();
       });
       drawerList.appendChild(row);
@@ -151,20 +149,27 @@
 
   function setPlayingUI(playing) {
     playBtn.classList.toggle('playing', playing);
+    playBtn.setAttribute('aria-label', playing ? 'Pause narration' : 'Play narration');
     entry.classList.toggle('playing', playing);
   }
 
-  function armIdle() {
-    chip.classList.remove('idle');
-    if (idleTimer) clearTimeout(idleTimer);
-    if (!audio.paused && drawer.hidden) {
-      idleTimer = setTimeout(function () { chip.classList.add('idle'); }, 3000);
-    }
+  function setDrawer(open) {
+    drawer.hidden = !open;
+    chaptersBtn.setAttribute('aria-expanded', String(open));
+    var target = open
+      ? drawerList.querySelector('.now') || drawerList.querySelector('.ld-row') || drawerClose
+      : chaptersBtn;
+    target.focus();
   }
 
   function update() {
     var t = audio.currentTime, d = audio.duration || 0;
-    if (d > 0) fill.style.width = (t / d * 100).toFixed(2) + '%';
+    if (d > 0 && isFinite(d)) {
+      var progress = t / d * 100;
+      fill.style.width = progress.toFixed(2) + '%';
+      track.setAttribute('aria-valuenow', String(Math.round(progress)));
+      track.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+    }
     timeEl.textContent = fmt(t) + ' / ' + fmt(d);
     markChapter(t);
     if (!map) return;
@@ -194,8 +199,8 @@
     toggle();
   });
   playBtn.addEventListener('click', toggle);
-  audio.addEventListener('play', function () { follow = true; setPlayingUI(true); armIdle(); });
-  audio.addEventListener('pause', function () { setPlayingUI(false); chip.classList.remove('idle'); if (idleTimer) clearTimeout(idleTimer); });
+  audio.addEventListener('play', function () { follow = true; setPlayingUI(true); });
+  audio.addEventListener('pause', function () { setPlayingUI(false); });
   audio.addEventListener('timeupdate', update);
   audio.addEventListener('seeked', function () { follow = true; update(); });
   audio.addEventListener('loadedmetadata', update);
@@ -212,13 +217,12 @@
   });
 
   chaptersBtn.addEventListener('click', function () {
-    drawer.hidden = !drawer.hidden;
-    if (!drawer.hidden) { chip.classList.remove('idle'); if (idleTimer) clearTimeout(idleTimer); }
-    else armIdle();
+    setDrawer(drawer.hidden);
   });
-  drawerClose.addEventListener('click', function () { drawer.hidden = true; armIdle(); });
+  drawerClose.addEventListener('click', function () { setDrawer(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !drawer.hidden) { drawer.hidden = true; armIdle(); }
+    if (e.key === 'Escape' && !drawer.hidden &&
+        (chip.contains(document.activeElement) || drawer.contains(document.activeElement))) setDrawer(false);
     if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) >= 0 &&
         e.target === document.body) follow = false;
   });
@@ -237,6 +241,21 @@
   track.addEventListener('pointerup', function () { dragging = false; });
   track.addEventListener('pointercancel', function () { dragging = false; });
 
-  chip.addEventListener('pointermove', armIdle);
-  chip.addEventListener('pointerdown', armIdle);
+  track.addEventListener('keydown', function (event) {
+    var duration = audio.duration;
+    if (!duration || !isFinite(duration)) return;
+    var target = audio.currentTime;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowDown': target -= 5; break;
+      case 'ArrowRight':
+      case 'ArrowUp': target += 5; break;
+      case 'Home': target = 0; break;
+      case 'End': target = duration; break;
+      default: return;
+    }
+    event.preventDefault();
+    audio.currentTime = Math.max(0, Math.min(duration, target));
+    update();
+  });
 })();

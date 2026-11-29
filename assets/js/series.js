@@ -33,12 +33,12 @@
         st.textContent = done ? st.getAttribute('data-status') + ' · read' : st.getAttribute('data-status');
       }
     }
-    // Counts on the tracker and the homepage hero
+    // Counts on the tracker
     var counts = document.querySelectorAll('[data-series-read-count]');
     for (var j = 0; j < counts.length; j++) counts[j].textContent = read.length;
     // Read-progress bar on the tracker
     var bars = document.querySelectorAll('[data-series-read-bar]');
-    for (var k = 0; k < bars.length; k++) bars[k].style.width = (read.length / TOTAL * 100) + '%';
+    for (var k = 0; k < bars.length; k++) bars[k].value = read.length;
   }
 
   // Post-page toggle control

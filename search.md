@@ -2,15 +2,14 @@
 layout: page
 title: Search
 permalink: /search/
-eyebrow: find
-standfirst: Every post, indexed at build time. Type below to filter - or browse the full list.
+standfirst: Find posts by title, tag, or keyword
 sitemap: false
 ---
 
 <form class="search-page-form" role="search" action="{{ '/search/' | relative_url }}" method="get">
-  <label class="search-page-label" for="search-page-input"><span aria-hidden="true">&gt;</span> search posts<span class="search-page-cursor" aria-hidden="true">_</span></label>
+  <label class="search-page-label" for="search-page-input">Search posts</label>
   <input class="search-page-input" id="search-page-input" name="q" type="search" autocomplete="off" spellcheck="false">
-  <button class="search-page-run" type="submit">run</button>
+  <button class="search-page-run" type="submit">Search</button>
 </form>
 <p class="search-page-count" id="search-page-count" aria-live="polite"></p>
 <ul class="search-page-list" id="search-page-results">
@@ -23,5 +22,5 @@ sitemap: false
 {% endfor %}
 </ul>
 <noscript>
-  <p class="search-page-note">JavaScript is off, so this page lists every post - use your browser's find-in-page to jump to one.</p>
+  <p class="search-page-note">Use your browser’s find-in-page to search this list with JavaScript turned off.</p>
 </noscript>

@@ -3,26 +3,34 @@ layout: default
 ---
 <article>
   <header class="post-hero">
-    <div class="chapter">
-      <span class="chapter-no">{% if page.series_part %}{{ page.series_part | prepend: '0' }}{% else %}№{% endif %}</span>
-      <span class="chapter-label">{% if page.series_part %}Building &amp; securing AI agents · part {{ page.series_part }}{% else %}Field note{% endif %}</span>
+    <div class="post-heading">
+      <p class="chapter">
+        {% if page.series_part %}
+        <span class="chapter-no">Part {{ page.series_part }}</span>
+        <span>AI agent security</span>
+        {% else %}
+        Field note
+        {% endif %}
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        <span>{{ content | number_of_words | divided_by: 180 | plus: 1 }} min read</span>
+        {% if page.tags %}<span class="post-topic">{{ page.tags | join: ' · ' }}</span>{% endif %}
+      </div>
+      {% assign hook_text = page.hook | default: page.excerpt | strip_html | normalize_whitespace | strip %}
+      {% assign hook_key = hook_text | downcase | replace: '’', "'" | replace: '‘', "'" | replace: '“', '"' | replace: '”', '"' %}
+      {% assign title_key = page.title | strip_html | normalize_whitespace | strip | downcase | replace: '’', "'" | replace: '‘', "'" | replace: '“', '"' | replace: '”', '"' %}
+      {% if hook_text != empty and hook_key != title_key %}
+      <p class="post-hook">{{ hook_text }}</p>
+      {% endif %}
+      {% if page.audio %}
+      <button class="listen-entry" type="button" data-listen-entry aria-label="Listen to this post">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l6 4-6 4z" /></svg>
+        <span>Listen · {{ page.audio_duration }}</span>
+      </button>
+      {% endif %}
     </div>
-    <h1 class="post-title" data-split>{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-      <span>{{ content | number_of_words | divided_by: 180 | plus: 1 }} min read</span>
-      {% if page.tags %}<span class="m-accent">{{ page.tags | join: ' · ' }}</span>{% endif %}
-    </div>
-    {% if page.audio %}
-    <button class="listen-entry" type="button" data-listen-entry aria-label="Listen to this post">
-      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z"/></svg>
-      <span>Listen · {{ page.audio_duration }}</span>
-    </button>
-    {% endif %}
-    {% assign hook_text = page.hook | default: page.excerpt %}
-    {% if hook_text %}
-    <p class="post-hook"><strong>Why read this:</strong> {{ hook_text | strip_html }}</p>
-    {% endif %}
   </header>
 
   <div class="post-body">
@@ -31,7 +39,7 @@ layout: default
 
       {% if page.why %}
       <aside class="why-note">
-        <div class="why-head"><span class="why-avatar">S</span><span class="why-who">Why I wrote this · Saiprasad</span></div>
+        <span class="why-who">Why I wrote this · Saiprasad</span>
         <p>{{ page.why }}</p>
       </aside>
       {% endif %}
@@ -63,7 +71,7 @@ layout: default
           <span class="sc-box" aria-hidden="true"></span>
           <span class="sc-label">Mark part {{ page.series_part }} complete</span>
         </button>
-        <p class="sc-note">Saved in this browser only.</p>
+        <p class="sc-note">Saved in this browser</p>
       </div>
       {% endif %}
 
@@ -83,26 +91,26 @@ layout: default
 
 {% if page.audio %}
 <div class="listen-chip" data-listen-chip hidden>
-  <button class="lc-play" type="button" data-listen-play aria-label="Play or pause the narration">
+  <button class="lc-play" type="button" data-listen-play aria-label="Play narration">
     <svg class="ic-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z"/></svg>
     <svg class="ic-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5 h3.4 v11 H2.5 Z M8.1 1.5 h3.4 v11 H8.1 Z"/></svg>
   </button>
   <div class="lc-main">
     <div class="lc-kicker">Now reading</div>
-    <div class="lc-section" data-listen-section>{{ page.title }}</div>
+    <button class="lc-section" type="button" data-listen-section>{{ page.title }}</button>
     <div class="lc-track" data-listen-track role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
       <div class="lc-rail"><div class="lc-fill" data-listen-fill></div></div>
     </div>
     <div class="lc-row">
       <span data-listen-time>0:00 / {{ page.audio_duration }}</span>
       <span class="lc-actions">
-        <button class="lc-chapters-btn" type="button" data-listen-chapters-btn aria-label="Open chapters">Chapters</button>
+        <button class="lc-chapters-btn" type="button" data-listen-chapters-btn aria-controls="listen-chapters" aria-expanded="false">Chapters</button>
         <button class="lc-speed" type="button" data-listen-speed aria-label="Playback speed">1×</button>
       </span>
     </div>
   </div>
 </div>
-<div class="listen-drawer" data-listen-drawer hidden>
+<div class="listen-drawer" id="listen-chapters" data-listen-drawer role="region" aria-label="Narration chapters" hidden>
   <div class="ld-head">
     <span>Chapters</span>
     <button class="ld-close" type="button" data-listen-drawer-close aria-label="Close chapters">×</button>
