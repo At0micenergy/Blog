@@ -1,7 +1,7 @@
-/* Redline - terminal chrome + copy buttons for code blocks; copy-link buttons. */
+/* Code block controls and copy-link buttons. */
 (function () {
   function init() {
-    // Wrap post code blocks in terminal chrome
+    // Add a language label and copy button to each code block.
     document.querySelectorAll('.post-article pre').forEach(function (pre) {
       if (pre.closest('.codeblock')) return;
       var code = pre.querySelector('code');
@@ -14,15 +14,16 @@
       wrap.className = 'codeblock';
       var bar = document.createElement('div');
       bar.className = 'codeblock-bar';
-      bar.innerHTML = '<span class="cdot r"></span><span class="cdot"></span><span class="cdot"></span>' +
-        '<span>' + (lang ? lang + ' - ' : '') + 'lab terminal</span>';
+      var label = document.createElement('span');
+      label.textContent = lang || 'Code';
+      bar.appendChild(label);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-btn';
-      btn.textContent = 'copy';
+      btn.textContent = 'Copy';
       btn.addEventListener('click', function () {
         var text = pre.innerText;
-        function ok() { btn.textContent = 'copied ✓'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent='copy'; btn.classList.remove('copied'); }, 1600); }
+        function ok() { btn.textContent = 'Copied'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1600); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(ok, ok);
         } else {
@@ -42,7 +43,7 @@
     document.querySelectorAll('.copy-link').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var url = btn.getAttribute('data-url') || location.href;
-        function ok() { var o = btn.textContent; btn.textContent = 'copied ✓'; setTimeout(function(){ btn.textContent = o; }, 1600); }
+        function ok() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 1600); }
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, ok);
         else ok();
       });

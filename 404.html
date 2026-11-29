@@ -1,16 +1,14 @@
 ---
 layout: default
-title: "404 - this page escaped the sandbox"
+title: Page not found
 permalink: /404.html
 ---
-<div class="err-404">
-  <p class="eyebrow">// http status</p>
-  <p class="err-code" data-scramble>404</p>
-  <h1>This page escaped the sandbox.</h1>
-  <p class="term-line"><span class="err">ERROR:</span> no route matched. The page you're looking for was either moved, deleted, or never existed - possibly it was a honeypot all along.</p>
-  <p>
-    <a class="btn btn-solid" href="{{ '/' | relative_url }}">← Back to the lab</a>
-    &nbsp;&nbsp;
-    <a class="btn" href="{{ '/posts/' | relative_url }}">Browse all posts</a>
-  </p>
-</div>
+<section class="err-404">
+  <p class="err-code">404</p>
+  <h1>Page not found</h1>
+  <p class="err-description">The page may have moved. You can browse the archive or return to the homepage.</p>
+  <div class="err-actions">
+    <a class="btn btn-solid" href="{{ '/posts/' | relative_url }}">Browse all posts</a>
+    <a class="btn" href="{{ '/' | relative_url }}">Home</a>
+  </div>
+</section>

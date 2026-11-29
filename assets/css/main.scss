@@ -1,15 +1,9 @@
 ---
 ---
-// Redline Editorial - main stylesheet
-// Pairing A "Terminal Editorial": Space Grotesk Variable (display),
-// Inter Variable (body), JetBrains Mono Variable (mono). Self-hosted.
+// Self-hosted editorial and technical type.
 @font-face {
   font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap;
   src: url('../fonts/space-grotesk-var.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('../fonts/inter-var.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
@@ -30,4 +24,3 @@
 @import "listen";
 @import "pages";
 @import "palette";
-@import "transitions";

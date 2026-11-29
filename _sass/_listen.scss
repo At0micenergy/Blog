@@ -1,142 +1,262 @@
-// Listen: floating section chip (Player E) + read-along highlight.
-// Rendered only on posts with audio front matter. Palette tokens only.
-
 .listen-entry {
-  display: inline-flex; align-items: center; gap: 9px;
-  margin-top: 16px; padding: 0;
-  background: none; border: 0; cursor: pointer;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--ink-2);
-  transition: color .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 400 0.875rem/1.5 var(--font-mono);
+  cursor: pointer;
 }
-.listen-entry svg { width: 11px; height: 11px; fill: var(--accent); flex: none; }
-.listen-entry:hover { color: var(--ink); }
+
+.listen-entry:hover {
+  background: var(--bg-raise);
+}
+
+.listen-entry svg,
+.lc-play svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.listen-chip,
+.listen-drawer {
+  position: fixed;
+  left: 16px;
+  width: #{unquote("min(376px, calc(100% - 32px))")};
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+}
 
 .listen-chip {
-  position: fixed; left: 20px; bottom: 20px; z-index: 320;
-  display: flex; align-items: center; gap: 12px;
-  width: min(340px, calc(100vw - 24px));
-  padding: 12px 14px;
-  background: color-mix(in srgb, var(--panel) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid var(--line); border-radius: 10px;
-  transition: opacity .4s;
+  z-index: 320;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
 }
-.listen-chip[hidden] { display: none; }
-.listen-chip.idle { opacity: .35; }
-.listen-chip:hover, .listen-chip:focus-within { opacity: 1; }
+
+.listen-chip[hidden],
+.listen-drawer[hidden] {
+  display: none;
+}
 
 .lc-play {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--accent); border: 0; cursor: pointer;
-  display: grid; place-items: center;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
 }
-.lc-play svg { width: 13px; height: 13px; fill: var(--bg); }
-.lc-play .ic-pause { display: none; }
-.lc-play.playing .ic-play { display: none; }
-.lc-play.playing .ic-pause { display: block; }
 
-.lc-main { flex: 1; min-width: 0; }
-.lc-kicker {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--ink-3);
+.lc-play:hover {
+  background: var(--ink-dim);
 }
+
+.lc-play .ic-pause,
+.lc-play.playing .ic-play {
+  display: none;
+}
+
+.lc-play.playing .ic-pause {
+  display: block;
+}
+
+.lc-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lc-kicker,
+.lc-row,
+.ld-head,
+.ld-t {
+  color: var(--ink-dim);
+  font: 400 0.75rem/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .lc-section {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  margin: 2px 0 8px;
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink);
+  font: 500 0.9375rem/1.4 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+
 .lc-track {
-  height: 10px; display: flex; align-items: center; cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  cursor: pointer;
   touch-action: none;
 }
+
 .lc-rail {
-  position: relative; height: 2px; width: 100%;
-  background: var(--line); border-radius: 2px;
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: var(--ink-faint);
 }
+
 .lc-fill {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
-  background: var(--accent); border-radius: 2px;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--accent);
 }
-.lc-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 5px;
-  font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
-}
-.lc-actions { margin-left: auto; display: flex; gap: 14px; align-items: center; }
-.lc-speed, .lc-chapters-btn {
-  background: none; border: 0; padding: 0; cursor: pointer;
-  font: inherit; color: var(--ink-2); letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.lc-speed:hover, .lc-chapters-btn:hover { color: var(--ink); }
+
 .lc-tick {
-  position: absolute; top: -2px; width: 1px; height: 6px;
-  background: var(--ink-3); opacity: .8;
+  position: absolute;
+  top: -2px;
+  width: 1px;
+  height: 6px;
+  background: var(--ink-dim);
 }
 
-// Chapters drawer: opens above the chip, YouTube-style section list.
-.listen-drawer {
-  position: fixed; left: 20px; bottom: 118px; z-index: 321;
-  width: min(340px, calc(100vw - 24px));
-  max-height: 46vh; display: flex; flex-direction: column;
-  background: color-mix(in srgb, var(--panel) 92%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid var(--line); border-radius: 10px;
-  overflow: hidden;
+.lc-row,
+.lc-actions {
+  display: flex;
+  align-items: center;
 }
-.listen-drawer[hidden] { display: none; }
-.ld-head {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px; border-bottom: 1px solid var(--line);
-  font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--ink-3);
+
+.lc-row {
+  justify-content: space-between;
+  gap: 8px;
 }
+
+.lc-actions {
+  gap: 4px;
+}
+
+.lc-speed,
+.lc-chapters-btn,
 .ld-close {
-  background: none; border: 0; padding: 0 2px; cursor: pointer;
-  font-family: var(--mono); font-size: 14px; line-height: 1; color: var(--ink-2);
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
-.ld-close:hover { color: var(--ink); }
-.ld-list { overflow-y: auto; padding: 6px 0; }
+
+.lc-speed:hover,
+.lc-chapters-btn:hover,
+.ld-close:hover {
+  background: var(--bg-deep);
+}
+
+.listen-drawer {
+  z-index: 321;
+  bottom: 144px;
+  display: flex;
+  flex-direction: column;
+  max-height: 46vh;
+}
+
+.ld-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ld-close {
+  min-width: 32px;
+  font-size: 1.125rem;
+}
+
+.ld-list {
+  overflow-y: auto;
+  padding: 4px;
+}
+
 .ld-row {
-  display: flex; gap: 12px; align-items: baseline;
-  width: 100%; padding: 7px 14px;
-  background: none; border: 0; cursor: pointer; text-align: left;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.ld-row:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
-.ld-t {
-  flex: none; min-width: 36px;
-  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
-}
-.ld-name {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+
+.ld-row:hover,
 .ld-row.now {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--bg-deep);
 }
-.ld-row.now .ld-t { color: var(--accent); }
 
-// Keep section headings clear of the fixed header when a chapter
-// jump scrolls them into view.
-#article h2, #article h3 { scroll-margin-top: 96px; }
+.ld-row.now .ld-t {
+  color: var(--accent);
+}
 
-// The paragraph (or heading, or list item) currently being read.
-// The tint and bar extend 14px into the left gutter (negative margin)
-// and the text gains the same 14px as padding, so the bar never touches
-// the first letters and the text itself does not move or reflow.
+.ld-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.ld-t {
+  flex: none;
+  min-width: 40px;
+}
+
+.ld-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#article h2,
+#article h3 {
+  scroll-margin-top: 16px;
+}
+
 #article .reading-now {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-  box-shadow: inset 3px 0 0 var(--accent);
-  padding-left: 14px;
-  margin-left: -14px;
-  transition: background .3s;
+  margin-left: -12px;
+  padding-left: 12px;
+  background: var(--bg-raise);
+  box-shadow: inset 2px 0 var(--accent);
 }
 
-@media (max-width: 640px) {
-  .listen-chip { left: 12px; bottom: 12px; }
-  .listen-drawer { left: 12px; bottom: 106px; }
+@media (max-width: 360px) {
+  .listen-chip {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .lc-speed,
+  .lc-chapters-btn {
+    padding-inline: 4px;
+  }
 }
